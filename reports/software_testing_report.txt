@@ -1,0 +1,56 @@
+HEARTGUARD AI
+
+SOFTWARE TESTING REPORT
+
+1. Project Information
+
+Project Name: HeartGuard AI
+Project Type: Explainable AI-Based Heart Disease Prediction System
+Framework: Streamlit
+Dataset: UCI Heart Disease Cleveland Dataset
+
+2. Testing Objective
+
+The objective of software testing was to verify that the application accepts patient health information, processes the input correctly, and displays prediction results using both Logistic Regression and Random Forest models.
+
+3. Test Cases
+
+Test Case| Logistic Regression| Random Forest
+Test Case 1| 98.41% — Disease Present| 99.00% — Disease Present
+Test Case 2| 13.84% — Disease Not Detected| 9.33% — Disease Not Detected
+Test Case 3| 31.38% — Disease Not Detected| 26.00% — Disease Not Detected
+
+4. Testing Results
+
+- Both machine learning models successfully generated prediction outputs.
+- The application displayed prediction probabilities.
+- Disease classification labels were displayed correctly.
+- The patient input form worked successfully.
+- SHAP visualization dashboard loaded successfully.
+- Model performance comparison section displayed successfully.
+
+5. Overall Testing Status
+
+Total Test Cases Executed: 3
+Test Cases Successfully Executed: 3
+Application Status: Functional in the tested scenarios.
+
+6. Limitations
+
+- Testing was performed using sample inputs.
+- Successful software execution does not establish medical accuracy.
+- The dataset contains only 303 records.
+- The models have not undergone external clinical validation.
+- Model probabilities are not calibrated clinical risk estimates.
+
+7. Conclusion
+
+The HeartGuard AI application successfully executed the tested prediction scenarios using Logistic Regression and Random Forest models. The application also displayed its SHAP visualization and model comparison dashboard.
+
+Further testing and external validation are required before any real-world clinical use.
+
+Disclaimer
+
+This project is intended only for educational and research purposes. It is not a medical diagnostic tool and must not replace professional medical advice.
+
+END OF REPORT

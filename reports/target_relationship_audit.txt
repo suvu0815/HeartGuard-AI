@@ -1,0 +1,36 @@
+TARGET RELATIONSHIP AUDIT
+
+CORRELATION:
+cholesterol                        0.0196
+systolic_blood_pressure            0.0189
+sleep_hours_per_day               -0.0186
+diabetes                           0.0174
+alcohol_consumption               -0.0139
+obesity                           -0.0136
+exercise_hours_per_week            0.0113
+triglycerides                      0.0100
+diastolic_blood_pressure          -0.0074
+age                                0.0066
+sedentary_hours_per_day           -0.0054
+physical_activity_days_per_week   -0.0054
+stress_level                      -0.0042
+smoking                           -0.0041
+heart_rate                        -0.0038
+medication_use                     0.0027
+family_history                    -0.0013
+previous_heart_problems            0.0001
+bmi                                0.0001
+Name: heart_attack_risk, dtype: float64
+
+sex TARGET RATES:
+heart_attack_risk          0          1
+sex                                    
+Female             64.377358  35.622642
+Male               64.100884  35.899116
+
+diet TARGET RATES:
+heart_attack_risk          0          1
+diet                                   
+Average            64.730148  35.269852
+Healthy            63.547297  36.452703
+Unhealthy          64.288188  35.711812

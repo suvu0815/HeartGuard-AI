@@ -1,0 +1,64 @@
+UCI FEATURE RELATIONSHIP AUDIT
+
+NUMERICAL CORRELATION:
+age         0.2231
+trestbps    0.1508
+chol        0.0852
+thalach    -0.4172
+oldpeak     0.4245
+Name: disease_present, dtype: float64
+
+sex TARGET RATES:
+disease_present      0      1
+sex                          
+0                74.23  25.77
+1                44.66  55.34
+
+cp TARGET RATES:
+disease_present      0      1
+cp                           
+1                69.57  30.43
+2                82.00  18.00
+3                79.07  20.93
+4                27.08  72.92
+
+fbs TARGET RATES:
+disease_present      0      1
+fbs                          
+0                54.65  45.35
+1                51.11  48.89
+
+restecg TARGET RATES:
+disease_present      0      1
+restecg                      
+0                62.91  37.09
+1                25.00  75.00
+2                45.95  54.05
+
+exang TARGET RATES:
+disease_present      0      1
+exang                        
+0                69.12  30.88
+1                23.23  76.77
+
+slope TARGET RATES:
+disease_present      0      1
+slope                        
+1                74.65  25.35
+2                35.00  65.00
+3                42.86  57.14
+
+ca TARGET RATES:
+disease_present      0      1
+ca                           
+0.0              73.86  26.14
+1.0              32.31  67.69
+2.0              18.42  81.58
+3.0              15.00  85.00
+
+thal TARGET RATES:
+disease_present      0      1
+thal                         
+3.0              77.71  22.29
+6.0              33.33  66.67
+7.0              23.93  76.07

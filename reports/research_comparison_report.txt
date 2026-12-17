@@ -1,0 +1,307 @@
+
+============================================================
+       HEART HEALTH DATASET - RESEARCH COMPARISON REPORT
+============================================================
+
+Report Date: 17 December 2026
+
+1. PROJECT OVERVIEW
+-------------------
+This project compares two publicly available datasets
+for heart-health-related machine learning classification.
+
+Dataset A:
+Heart Attack Prediction Dataset
+
+Dataset B:
+UCI Heart Disease Dataset (Cleveland)
+
+IMPORTANT:
+These datasets have different prediction targets.
+Their model scores must not be treated as a direct
+head-to-head comparison of the same prediction task.
+
+
+2. DATASET A - HEART ATTACK RISK
+--------------------------------
+File:
+data/raw/heart_attack_prediction_cleaned.csv
+
+Shape: 8756 rows, 22 columns
+Input Features: 21
+Target: heart_attack_risk
+
+Target Distribution:
+Class 0: 5620 (64.18%)
+Class 1: 3136 (35.82%)
+
+Data Quality:
+Missing Values: 0
+Duplicate Rows: 0
+
+Feature Relationship Findings:
+- Numeric correlations with target were very small.
+- Highest observed positive correlation:
+  Cholesterol = 0.0196
+- Mutual information values were low.
+- Permutation test did not show statistically
+  significant evidence of predictive information.
+
+Model Results:
+Dummy Baseline:
+Accuracy = 0.642
+ROC-AUC = 0.500
+
+Logistic Regression:
+Accuracy = 0.491
+ROC-AUC = 0.5004
+5-Fold CV ROC-AUC = 0.4976 +/- 0.0088
+
+Random Forest:
+Accuracy = 0.617
+ROC-AUC = 0.4983
+5-Fold CV ROC-AUC = 0.5124 +/- 0.0131
+
+Interpretation:
+The tested models showed little detectable ability
+to distinguish target classes using this dataset.
+Further investigation of dataset provenance,
+feature definitions and target-generation methods
+is recommended.
+
+
+3. DATASET B - UCI HEART DISEASE
+--------------------------------
+File:
+data/raw/uci_heart_disease.csv
+
+Source:
+https://archive.ics.uci.edu/dataset/45/heart+disease
+
+Shape: 303 rows, 14 columns
+Input Features: 13
+Original Target: num
+
+Binary Target:
+0 = No heart disease
+1 = Heart disease present (num > 0)
+
+Binary Target Distribution:
+No disease: 164 (54.13%)
+Disease present: 139 (45.87%)
+
+Data Quality:
+Missing Values: 6 cells
+ca: 4
+thal: 2
+
+Duplicate Rows: 0
+
+Feature Relationship Findings:
+- oldpeak correlation: +0.4245
+- thalach correlation: -0.4172
+- age correlation: +0.2231
+- trestbps correlation: +0.1508
+- chol correlation: +0.0852
+
+These are observed associations, not causal effects.
+
+
+4. UCI MODEL PERFORMANCE
+------------------------
+Validation:
+Stratified 80/20 train-test split
+Random state = 42
+5-fold Stratified Cross-Validation
+
+Dummy Baseline:
+Accuracy = 0.5410
+Precision = 0.0000
+Recall = 0.0000
+F1-score = 0.0000
+ROC-AUC = 0.5000
+
+Logistic Regression:
+Accuracy = 0.8852
+Precision = 0.8387
+Recall = 0.9286
+F1-score = 0.8814
+ROC-AUC = 0.9665
+5-Fold CV ROC-AUC = 0.9021
+CV Standard Deviation = 0.0142
+
+Confusion Matrix:
+[[28, 5],
+ [ 2,26]]
+
+Random Forest:
+Accuracy = 0.8852
+Precision = 0.8182
+Recall = 0.9643
+F1-score = 0.8852
+ROC-AUC = 0.9464
+5-Fold CV ROC-AUC = 0.8987
+CV Standard Deviation = 0.0282
+
+Confusion Matrix:
+[[27, 6],
+ [ 1,27]]
+
+
+5. COMPARATIVE ANALYSIS
+-----------------------
+Dataset A showed very weak predictive performance.
+
+Dataset B showed stronger preliminary performance.
+
+The targets and tasks differ, so scores are not
+directly comparable.
+
+
+6. MODEL SELECTION
+------------------
+Primary model for Dataset B:
+Logistic Regression
+
+Reasons:
+- Higher test ROC-AUC.
+- Slightly higher cross-validation ROC-AUC.
+- Lower CV standard deviation.
+
+Comparative model:
+Random Forest
+
+Reason:
+- Higher test recall.
+- Only one false negative in the test set.
+
+These results are preliminary.
+
+
+7. LIMITATIONS
+--------------
+1. UCI dataset contains only 303 records.
+2. Test set contains only 61 records.
+3. Results depend on one train-test split.
+4. Cross-validation uses a small dataset.
+5. Dataset A requires further provenance investigation.
+6. Neither model is clinically validated.
+7. Results must not be used for diagnosis or treatment.
+
+
+8. CONCLUSION
+-------------
+Dataset A did not show meaningful predictive performance
+in the tested experiments.
+
+Dataset B showed promising preliminary performance
+with Logistic Regression and Random Forest.
+
+Further validation is necessary.
+
+This is an educational research project, not a
+clinical diagnostic system.
+
+
+9. SHAP EXPLAINABILITY ANALYSIS
+--------------------------------
+
+Method:
+Mean Absolute SHAP values were calculated using
+the test-set SHAP values for both trained models.
+
+Number of encoded features: 28
+
+LOGISTIC REGRESSION - TOP 10 FEATURES
+-------------------------------------
+1. cat__ca_0.0: 0.741950
+2. cat__cp_4.0: 0.511732
+3. cat__thal_7.0: 0.393278
+4. num__thalach: 0.315840
+5. cat__sex_0.0: 0.309402
+6. cat__sex_1.0: 0.304774
+7. cat__slope_2.0: 0.301021
+8. cat__thal_3.0: 0.269059
+9. num__oldpeak: 0.256163
+10. cat__cp_3.0: 0.255347
+
+RANDOM FOREST - TOP 10 FEATURES
+-------------------------------
+1. cat__ca_0.0: 0.079743
+2. cat__thal_3.0: 0.064999
+3. cat__cp_4.0: 0.058252
+4. cat__thal_7.0: 0.048487
+5. num__oldpeak: 0.039698
+6. num__thalach: 0.029822
+7. num__age: 0.022730
+8. cat__sex_1.0: 0.022722
+9. cat__slope_2.0: 0.022195
+10. cat__sex_0.0: 0.022016
+
+MODEL RANK COMPARISON
+---------------------
+cat__ca_0.0: LR Rank=1, RF Rank=1
+cat__cp_4.0: LR Rank=2, RF Rank=3
+cat__thal_7.0: LR Rank=3, RF Rank=4
+num__thalach: LR Rank=4, RF Rank=6
+cat__sex_0.0: LR Rank=5, RF Rank=10
+cat__sex_1.0: LR Rank=6, RF Rank=8
+cat__slope_2.0: LR Rank=7, RF Rank=9
+cat__thal_3.0: LR Rank=8, RF Rank=2
+num__oldpeak: LR Rank=9, RF Rank=5
+cat__cp_3.0: LR Rank=10, RF Rank=12
+num__trestbps: LR Rank=11, RF Rank=16
+cat__slope_1.0: LR Rank=12, RF Rank=11
+cat__ca_2.0: LR Rank=13, RF Rank=20
+num__chol: LR Rank=14, RF Rank=14
+cat__ca_1.0: LR Rank=15, RF Rank=17
+cat__exang_0.0: LR Rank=16, RF Rank=15
+cat__exang_1.0: LR Rank=17, RF Rank=13
+cat__restecg_2.0: LR Rank=18, RF Rank=18
+cat__restecg_0.0: LR Rank=19, RF Rank=19
+cat__ca_3.0: LR Rank=20, RF Rank=21
+cat__cp_1.0: LR Rank=21, RF Rank=23
+num__age: LR Rank=22, RF Rank=7
+cat__cp_2.0: LR Rank=23, RF Rank=22
+cat__thal_6.0: LR Rank=24, RF Rank=26
+cat__fbs_1.0: LR Rank=25, RF Rank=25
+cat__fbs_0.0: LR Rank=26, RF Rank=24
+cat__slope_3.0: LR Rank=27, RF Rank=27
+cat__restecg_1.0: LR Rank=28, RF Rank=28
+
+SPEARMAN RANK CORRELATION
+-------------------------
+Spearman correlation = 0.8823
+
+Interpretation:
+The positive rank correlation indicates substantial
+agreement between the feature rankings of the two models.
+
+The feature ca_0.0 ranked first in both models.
+
+However, differences were observed:
+- thal_3.0 ranked second in Random Forest.
+- cp_4.0 ranked second in Logistic Regression.
+- age ranked seventh in Random Forest and twenty-second
+  in Logistic Regression.
+
+These differences indicate that the models assign
+different relative importance to some encoded features.
+
+SCIENTIFIC LIMITATIONS OF SHAP
+------------------------------
+1. SHAP explains model predictions, not causation.
+2. Feature importance does not establish clinical risk.
+3. Encoded categorical features represent individual
+   categories rather than complete original variables.
+4. Raw SHAP magnitudes should not be directly compared
+   across models without considering output scales.
+5. Results are based on a small UCI dataset.
+
+The SHAP findings should be interpreted as model-specific
+explanations and require external validation.
+
+
+============================================================
+END OF REPORT
+============================================================

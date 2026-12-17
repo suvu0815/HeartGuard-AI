@@ -1,0 +1,55 @@
+DATASET AUDIT
+                                  count unique      top  freq        mean         std        min        25%        50%        75%        max
+age                              8756.0    NaN      NaN   NaN   53.696551   21.247041       18.0       35.0       54.0       72.0       90.0
+sex                                8756      2     Male  6106         NaN         NaN        NaN        NaN        NaN        NaN        NaN
+cholesterol                      8756.0    NaN      NaN   NaN  259.903038   80.868951      120.0      192.0      259.0      330.0      400.0
+systolic_blood_pressure          8756.0    NaN      NaN   NaN  135.089539   26.348137       90.0      112.0      135.0      158.0      180.0
+diastolic_blood_pressure         8756.0    NaN      NaN   NaN   85.154979   14.675686       60.0       72.0       85.0       98.0      110.0
+heart_rate                       8756.0    NaN      NaN   NaN    75.02307   20.552009       40.0       57.0       75.0       93.0      110.0
+diabetes                         8756.0    NaN      NaN   NaN    0.652467    0.476214        0.0        0.0        1.0        1.0        1.0
+family_history                   8756.0    NaN      NaN   NaN    0.492919    0.499978        0.0        0.0        0.0        1.0        1.0
+smoking                          8756.0    NaN      NaN   NaN    0.896757    0.304294        0.0        1.0        1.0        1.0        1.0
+obesity                          8756.0    NaN      NaN   NaN    0.501142    0.500027        0.0        0.0        1.0        1.0        1.0
+alcohol_consumption              8756.0    NaN      NaN   NaN    0.598104    0.490309        0.0        0.0        1.0        1.0        1.0
+exercise_hours_per_week          8756.0    NaN      NaN   NaN   10.017463    5.782754   0.002442   4.990523  10.072794  15.052525  19.998709
+diet                               8756      3  Healthy  2960         NaN         NaN        NaN        NaN        NaN        NaN        NaN
+previous_heart_problems          8756.0    NaN      NaN   NaN    0.496117    0.500013        0.0        0.0        0.0        1.0        1.0
+medication_use                   8756.0    NaN      NaN   NaN    0.498173    0.500025        0.0        0.0        0.0        1.0        1.0
+stress_level                     8756.0    NaN      NaN   NaN    5.468707    2.859721        1.0        3.0        5.0        8.0       10.0
+sedentary_hours_per_day          8756.0    NaN      NaN   NaN    5.992659    3.466973   0.001263   2.996727   5.927626   9.019419  11.999313
+bmi                              8756.0    NaN      NaN   NaN    28.89075    6.320236  18.002337  23.417352  28.769328  34.321933  39.997211
+triglycerides                    8756.0    NaN      NaN   NaN  417.650069  223.732904       30.0      225.0      417.0      612.0      800.0
+physical_activity_days_per_week  8756.0    NaN      NaN   NaN    3.489265    2.283154        0.0        2.0        3.0        5.0        7.0
+sleep_hours_per_day              8756.0    NaN      NaN   NaN    7.023298    1.988753        4.0        5.0        7.0        9.0       10.0
+heart_attack_risk                8756.0    NaN      NaN   NaN    0.358154    0.479485        0.0        0.0        0.0        1.0        1.0
+
+Missing Values:
+age                                0
+sex                                0
+cholesterol                        0
+systolic_blood_pressure            0
+diastolic_blood_pressure           0
+heart_rate                         0
+diabetes                           0
+family_history                     0
+smoking                            0
+obesity                            0
+alcohol_consumption                0
+exercise_hours_per_week            0
+diet                               0
+previous_heart_problems            0
+medication_use                     0
+stress_level                       0
+sedentary_hours_per_day            0
+bmi                                0
+triglycerides                      0
+physical_activity_days_per_week    0
+sleep_hours_per_day                0
+heart_attack_risk                  0
+dtype: int64
+
+Target Distribution:
+heart_attack_risk
+0    5620
+1    3136
+Name: count, dtype: int64

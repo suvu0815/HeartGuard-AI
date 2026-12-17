@@ -1,0 +1,48 @@
+
+Model: Logistic Regression
+Accuracy: 0.8852
+Precision: 0.8387
+Recall: 0.9286
+F1 Score: 0.8814
+ROC-AUC: 0.9665
+5-Fold CV ROC-AUC Mean: 0.9021
+5-Fold CV ROC-AUC Std: 0.0142
+
+Confusion Matrix:
+[[28  5]
+ [ 2 26]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.93      0.85      0.89        33
+           1       0.84      0.93      0.88        28
+
+    accuracy                           0.89        61
+   macro avg       0.89      0.89      0.89        61
+weighted avg       0.89      0.89      0.89        61
+
+
+Model: Random Forest
+Accuracy: 0.8852
+Precision: 0.8182
+Recall: 0.9643
+F1 Score: 0.8852
+ROC-AUC: 0.9464
+5-Fold CV ROC-AUC Mean: 0.8987
+5-Fold CV ROC-AUC Std: 0.0282
+
+Confusion Matrix:
+[[27  6]
+ [ 1 27]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.96      0.82      0.89        33
+           1       0.82      0.96      0.89        28
+
+    accuracy                           0.89        61
+   macro avg       0.89      0.89      0.89        61
+weighted avg       0.90      0.89      0.89        61
+
